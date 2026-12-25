@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090714">
+  <meta name="format-detection" content="telephone=no">
+  <title>Video Call Service - Instant Payment Portal</title>
+  <meta name="description" content="কোনো IMO নাম্বার ছাড়াই পেমেন্ট করুন এবং সরাসরি অটোমেটিক ভিডিও কলে যুক্ত হন।">
+
+  <!-- Open Graph / Messenger & Facebook Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="payxc.top">
+  <meta property="og:url" content="https://payxc.top/">
+  <meta property="og:title" content="✨রেট দেখতে এবং 💵পেমেন্ট করতে ক্লিক করুন🔥">
+  <meta property="og:description" content="প্যাকেজ বেছে নিন এবং পেমেন্ট করে সরাসরি যুক্ত হন। আলাদা IMO নাম্বার লাগবে না।">
+  <meta property="og:image" content="https://raw.githubusercontent.com/wildcartxzx-beep/Pbkash-/refs/heads/main/file_00000000a9909211a11f73b2fd45ddba.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="✨রেট দেখতে এবং 💵পেমেন্ট করতে ক্লিক করুন🔥">
+  <meta name="twitter:description" content="প্যাকেজ বেছে নিন এবং পেমেন্ট করে সরাসরি যুক্ত হন। আলাদা IMO নাম্বার লাগবে না।">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/wildcartxzx-beep/Pbkash-/refs/heads/main/file_00000000a9909211a11f73b2fd45ddba.png">
+
+  <!-- Fast non-blocking font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090714;
+      --card-a: #161229;
+      --card-b: #0f0d1e;
+      --item-a: #1d1836;
+      --item-b: #16132b;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #ffffff;
+      --muted: #b4aec9;
+      --pink: #ff2a7f;
+      --pink-2: #e11d74;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(14px, env(safe-area-inset-top)) 13px max(24px, env(safe-area-inset-bottom));
+      line-height: 1.42;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* GPU-only moving ambient glows (zero filter:blur lag in Messenger!) */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .glow-1 {
+      width: 340px;
+      height: 340px;
+      top: -110px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(255, 42, 127, 0.36) 0%, rgba(255, 42, 127, 0) 68%);
+      animation: driftOne 9s ease-in-out infinite alternate;
+    }
+
+    .glow-2 {
+      width: 360px;
+      height: 360px;
+      top: 120px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.32) 0%, rgba(139, 92, 246, 0) 68%);
+      animation: driftTwo 11s ease-in-out infinite alternate;
+    }
+
+    .glow-3 {
+      width: 300px;
+      height: 300px;
+      bottom: -90px;
+      left: 15%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.20) 0%, rgba(34, 211, 238, 0) 68%);
+      animation: driftThree 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(42px, 38px, 0) scale(1.16); }
+    }
+
+    @keyframes driftTwo {
+      0%   { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-46px, 44px, 0) scale(0.92); }
+    }
+
+    @keyframes driftThree {
+      0%   { transform: translate3d(0, 0, 0) scale(0.95); }
+      100% { transform: translate3d(30px, -32px, 0) scale(1.18); }
+    }
+/* Highlight pulse on Auto-IMO banner */
+    @keyframes imoGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.25), 0 6px 18px -8px rgba(16, 185, 129, 0.55); }
+      50%      { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.08), 0 8px 22px -6px rgba(16, 185, 129, 0.8); }
+    }
+
+    .auto-imo-banner {
+      animation: imoGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Extra crisp spark around hero emblem */
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px 2px rgba(255, 42, 127, 0.8);
+      animation: sparkTwinkle 2.2s ease-in-out infinite;
+    }
+    .spark.s1 { top: 2px; right: 2px; animation-delay: 0s; }
+    .spark.s2 { bottom: 6px; left: 0; width: 4px; height: 4px; background: #67e8f9; box-shadow: 0 0 8px 2px rgba(34, 211, 238, 0.8); animation-delay: 0.7s; }
+    .spark.s3 { top: 10px; left: -4px; width: 4px; height: 4px; background: #c4b5fd; box-shadow: 0 0 8px 2px rgba(139, 92, 246, 0.8); animation-delay: 1.4s; }
+
+    @keyframes sparkTwinkle {
+      0%, 100% { transform: scale(0.5); opacity: 0.35; }
+      50%      { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Highlighted crisp price glow */
+    .pkg-btn:not(.featured) .pkg-price {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Main Wrapper */
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      animation: appRise 0.5s var(--ease-out) both;
+    }
+
+    @keyframes appRise {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Top Live Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      box-shadow: 0 4px 16px -6px rgba(16, 185, 129, 0.65);
+    }
+
+    .live-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .live-dot::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #4ade80;
+      animation: pingRing 1.5s var(--ease-out) infinite;
+    }
+
+    @keyframes pingRing {
+      0%   { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .fast-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .fast-chip svg {
+      width: 13px;
+      height: 13px;
+      color: #facc15;
+    }
+
+    /* Animated Shell Card */
+    .shell {
+      position: relative;
+      background: linear-gradient(165deg, var(--card-a) 0%, var(--card-b) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 18px 15px 20px;
+      box-shadow:
+        0 24px 50px -18px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 42, 127, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    /* Animated top neon beam */
+    .shell-beam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff2a7f, #8b5cf6, #22d3ee, #ff2a7f);
+      background-size: 250% 100%;
+      animation: beamFlow 4s linear infinite;
+    }
+
+    @keyframes beamFlow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 250% 50%; }
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+
+    .step-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.45);
+      white-space: nowrap;
+      transition: color 0.3s var(--ease-out);
+    }
+
+    .step-node.is-active,
+    .step-node.is-done {
+      color: #ffffff;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      transition: transform 0.38s var(--ease-bounce), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step-node.is-active .step-badge {
+      background: linear-gradient(135deg, #ff2a7f, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+      transform: scale(1.1);
+      box-shadow: 0 0 14px rgba(255, 42, 127, 0.65);
+    }
+
+    .step-node.is-done .step-badge {
+      background: linear-gradient(135deg, #10b981, #22c55e);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .step-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .step-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #ff2a7f, #a855f7, #22d3ee);
+      transform-origin: left center;
+      transform: scaleX(0.22);
+      transition: transform 0.48s var(--ease-out);
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(255, 42, 127, 0.6);
+    }
+
+    .shell.on-step-2 .step-fill {
+      transform: scaleX(1);
+    }
+
+    /* Animated Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .panel {
+      display: none;
+      will-change: transform, opacity;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    .panel.enter-forward {
+      animation: panelInRight 0.42s var(--ease-out) both;
+    }
+
+    .panel.enter-back {
+      animation: panelInLeft 0.42s var(--ease-out) both;
+    }
+
+    .panel.leave-forward {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      animation: panelOutLeft 0.28s var(--ease-out) both;
+    }
+
+    .panel.leave-back {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      animation: panelOutRight 0.28s var(--ease-out) both;
+    }
+
+    @keyframes panelInRight {
+      0%   { opacity: 0; transform: translate3d(42px, 0, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes panelInLeft {
+      0%   { opacity: 0; transform: translate3d(-42px, 0, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes panelOutLeft {
+      0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.95); }
+    }
+
+    @keyframes panelOutRight {
+      0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.95); }
+    }
+
+    /* Animated Video Hero Emblem (Pure SVG + CSS, super light!) */
+    .hero-emblem {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 42, 127, 0.55);
+      animation: ringExpand 2.2s var(--ease-out) infinite;
+    }
+
+    .hero-ring.r2 {
+      animation-delay: 0.75s;
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    @keyframes ringExpand {
+      0%   { transform: scale(0.86); opacity: 0.9; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .hero-core {
+      position: relative;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff2a7f 0%, #8b5cf6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow:
+        0 10px 24px -6px rgba(255, 42, 127, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      animation: floatBob 3s ease-in-out infinite;
+    }
+
+    .hero-core svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(0, -4px, 0); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.26;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* Moving Cue Banner so user instantly knows what to do */
+    .tap-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 auto 12px;
+      padding: 6px 12px;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(255, 42, 127, 0.14);
+      border: 1px solid rgba(255, 42, 127, 0.38);
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #fda4af;
+    }
+
+    .tap-cue .bounce-down {
+      display: inline-block;
+      animation: bounceDown 1.1s ease-in-out infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(0, 3px, 0); }
+    }
+
+    /* Universal Ripple Layer */
+    .ripple-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rippleOut 0.52s var(--ease-out) forwards;
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    /* Package Buttons */
+    .pkg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-btn {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 13px;
+      background: linear-gradient(135deg, var(--item-a), var(--item-b));
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
+      border-radius: 17px;
+      color: #fff;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: transform 0.18s var(--ease-bounce), border-color 0.2s ease, box-shadow 0.2s ease;
+      animation: popIn 0.44s var(--ease-bounce) both;
+    }
+
+    .pkg-btn:nth-child(1) { animation-delay: 0.04s; }
+    .pkg-btn:nth-child(2) { animation-delay: 0.09s; }
+    .pkg-btn:nth-child(3) { animation-delay: 0.14s; }
+    .pkg-btn:nth-child(4) { animation-delay: 0.19s; }
+    .pkg-btn:nth-child(5) { animation-delay: 0.24s; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.95); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .pkg-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pkg-btn.is-chosen {
+      transform: scale(0.97);
+      border-color: #ff2a7f;
+      box-shadow: 0 0 0 3px rgba(255, 42, 127, 0.35), 0 12px 28px -8px rgba(255, 42, 127, 0.7);
+    }
+
+    /* Featured Trial Card - unmistakable eye magnet! */
+    .pkg-btn.featured {
+      background: linear-gradient(135deg, #3b1334 0%, #201336 100%);
+      border-color: rgba(255, 42, 127, 0.85);
+      box-shadow: 0 10px 26px -10px rgba(255, 42, 127, 0.65);
+      animation: popIn 0.44s var(--ease-bounce) both, featuredGlow 2.4s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes featuredGlow {
+      0%, 100% { box-shadow: 0 8px 22px -10px rgba(255, 42, 127, 0.55), 0 0 0 0 rgba(255, 42, 127, 0.28); }
+      50%      { box-shadow: 0 12px 30px -8px rgba(255, 42, 127, 0.88), 0 0 0 4px rgba(255, 42, 127, 0.16); }
+    }
+
+    .pkg-btn.featured::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      left: -55%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-22deg);
+      animation: shimmer 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0%, 45% { transform: translate3d(0, 0, 0) skewX(-22deg); }
+      100%    { transform: translate3d(400%, 0, 0) skewX(-22deg); }
+    }
+
+    .pkg-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .pkg-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .pkg-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .i-pink { background: linear-gradient(135deg, #ff2a7f, #f43f5e); box-shadow: 0 6px 14px -4px rgba(255, 42, 127, 0.7); }
+    .i-cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); box-shadow: 0 6px 14px -4px rgba(6, 182, 212, 0.65); }
+    .i-violet { background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: 0 6px 14px -4px rgba(139, 92, 246, 0.65); }
+    .i-green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.65); }
+    .i-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.65); }
+
+    .pkg-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .pkg-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pkg-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.24;
+    }
+
+    .hot-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(90deg, #ff2a7f, #ff6b35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.25;
+      white-space: nowrap;
+      animation: badgePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
+    }
+
+    .pkg-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pkg-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .pkg-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .pkg-btn.featured .pkg-price {
+      background: linear-gradient(135deg, #ff2a7f, #e11d74);
+      border-color: transparent;
+      box-shadow: 0 5px 14px -4px rgba(255, 42, 127, 0.85);
+    }
+
+    .arrow-nudge {
+      display: inline-flex;
+      color: #fda4af;
+      font-size: 1.15rem;
+      font-weight: 700;
+      animation: nudgeX 1.25s ease-in-out infinite;
+    }
+
+    .pkg-btn:nth-child(2) .arrow-nudge { color: #7dd3fc; animation-delay: 0.15s; }
+    .pkg-btn:nth-child(3) .arrow-nudge { color: #c4b5fd; animation-delay: 0.3s; }
+    .pkg-btn:nth-child(4) .arrow-nudge { color: #6ee7b7; animation-delay: 0.45s; }
+    .pkg-btn:nth-child(5) .arrow-nudge { color: #fcd34d; animation-delay: 0.6s; }
+
+    @keyframes nudgeX {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(4px, 0, 0); }
+    }
+
+    /* Highlighted Auto IMO Trust Banner */
+    .auto-imo-banner {
+      margin-top: 14px;
+      padding: 11px 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(34, 211, 238, 0.10));
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .auto-imo-banner svg {
+      width: 19px;
+      height: 19px;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .step2-trust {
+      margin-top: 11px;
+      padding: 9px 11px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Step 2: Elevated Selected Package Card */
+    .receipt {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 13px;
+      background: linear-gradient(135deg, #2b1533 0%, #19162e 100%);
+      border: 1.5px solid rgba(255, 42, 127, 0.58);
+      border-radius: 18px;
+      margin-bottom: 12px;
+      box-shadow:
+        0 10px 26px -12px rgba(255, 42, 127, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .receipt::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff2a7f, #a78bfa, transparent);
+      pointer-events: none;
+    }
+
+    .receipt-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .receipt-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2a7f, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 5px 14px -4px rgba(255, 42, 127, 0.7);
+    }
+
+    .receipt-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .receipt-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fda4af;
+      line-height: 1.2;
+      margin-bottom: 1px;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .receipt-price {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ff2a7f, #e11d74);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px -4px rgba(255, 42, 127, 0.85);
+      line-height: 1.3;
+    }
+
+    .change-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      transition: transform 0.16s var(--ease-bounce), background-color 0.15s ease;
+    }
+
+    .change-btn:active {
+      transform: scale(0.93);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Highlighted Typewriter Instruction Card */
+    .type-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 68px;
+      padding: 12px 13px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14) 0%, rgba(139, 92, 246, 0.14) 100%);
+      border: 1.5px solid rgba(34, 211, 238, 0.5);
+      border-radius: 15px;
+      margin-bottom: 14px;
+      box-shadow:
+        0 8px 20px -12px rgba(34, 211, 238, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .type-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(34, 211, 238, 0.2);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #67e8f9;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .type-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .type-text-wrap {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ecfeff;
+      line-height: 1.48;
+      min-width: 0;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background: #22d3ee;
+      margin-left: 2px;
+      vertical-align: -0.18em;
+      border-radius: 2px;
+      animation: caretBlink 0.72s steps(1) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+        /* Step 2 guiding tap cue */
+    .wallet-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 10px;
+      padding: 5px 12px;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+
+    .wallet-cue .bounce-down {
+      display: inline-block;
+      animation: bounceDown 1s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       SLEEK, SLIM, FULL-COLOR FINTECH PAYMENT CARDS
+       (bKash / Nagad / Rocket)
+       ============================================================ */
+    .pay-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wallet-card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 10px 10px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 15px;
+      color: #ffffff;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: transform 0.16s var(--ease-bounce), box-shadow 0.2s ease;
+    }
+
+    .panel.enter-forward .wallet-card {
+      animation: walletBounceIn 0.44s var(--ease-bounce) both;
+    }
+
+    .panel.enter-forward .wallet-card:nth-child(1) { animation-delay: 0.06s; }
+    .panel.enter-forward .wallet-card:nth-child(2) { animation-delay: 0.13s; }
+    .panel.enter-forward .wallet-card:nth-child(3) { animation-delay: 0.20s; }
+
+    @keyframes walletBounceIn {
+      from { opacity: 0; transform: translate3d(24px, 10px, 0) scale(0.94); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Sequential soft breathing border highlight across cards */
+    .wallet-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      left: -50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      transform: skewX(-22deg);
+      animation: shimmer 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .wallet-card.nagad::after { animation-delay: 1.1s; }
+    .wallet-card.rocket::after { animation-delay: 2.2s; }
+
+    .wallet-card.bkash {
+      background: linear-gradient(135deg, #f01b78 0%, #c80f5b 100%);
+      box-shadow: 0 8px 18px -8px rgba(226, 19, 110, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .wallet-card.nagad {
+      background: linear-gradient(135deg, #ff9614 0%, #e03c1b 100%);
+      box-shadow: 0 8px 18px -8px rgba(241, 90, 36, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .wallet-card.rocket {
+      background: linear-gradient(135deg, #a93db5 0%, #5c1973 100%);
+      box-shadow: 0 8px 18px -8px rgba(140, 52, 148, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .wallet-card:active {
+      transform: scale(0.96);
+    }
+
+    .wallet-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wallet-logo-box {
+      width: 54px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 5px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .wallet-logo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .wallet-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 0;
+    }
+
+    .wallet-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .wallet-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* Prominent, animated clickable CTA button inside each slim card */
+    .wallet-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      animation: ctaPulse 1.9s ease-in-out infinite;
+    }
+
+    .wallet-card.nagad .wallet-pill { animation-delay: 0.6s; }
+    .wallet-card.rocket .wallet-pill { animation-delay: 1.2s; }
+
+    @keyframes ctaPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22), 0 0 0 0 rgba(255, 255, 255, 0.45);
+      }
+      50% {
+        transform: scale(1.055);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), 0 0 0 5px rgba(255, 255, 255, 0);
+      }
+    }
+
+    .wallet-card.bkash .wallet-pill { color: #c80f5b; }
+    .wallet-card.nagad .wallet-pill { color: #d42b1c; }
+    .wallet-card.rocket .wallet-pill { color: #6b21a8; }
+
+    .wallet-arrow-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      animation: arrowSlide 1s ease-in-out infinite;
+    }
+
+    @keyframes arrowSlide {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(3.5px, 0, 0); }
+    }
+
+        .back-link {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s var(--ease-bounce), background-color 0.15s ease;
+    }
+
+    .back-link:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Full-Screen Branded Payment Transition Overlay */
+    .tx-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+      transition: opacity 0.28s var(--ease-out), transform 0.34s var(--ease-out);
+      background: linear-gradient(160deg, #161229, #090714);
+    }
+
+    .tx-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .tx-overlay.theme-bkash { background: linear-gradient(160deg, #f01b78 0%, #9d0c48 100%); }
+    .tx-overlay.theme-nagad { background: linear-gradient(160deg, #ff9914 0%, #d41f26 100%); }
+    .tx-overlay.theme-rocket { background: linear-gradient(160deg, #a93db5 0%, #4f1463 100%); }
+
+    .tx-spinner {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin-bottom: 18px;
+    }
+
+    .tx-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.24);
+      border-top-color: #ffffff;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .tx-ring.inner {
+      inset: 12px;
+      border-width: 3px;
+      border-top-color: transparent;
+      border-bottom-color: rgba(255, 255, 255, 0.85);
+      animation: spinRev 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+
+    .tx-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tx-sub {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .tx-progress {
+      width: 220px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .tx-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .tx-overlay.is-open .tx-progress-fill {
+      transform: scaleX(1);
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #7e7896;
+    }
+
+    @media (max-width: 360px) {
+      .shell { padding: 16px 12px 18px; }
+      .wallet-logo-box { width: 58px; height: 40px; }
+      .wallet-pill { padding: 8px 10px; font-size: 0.8rem; }
+      .pkg-icon { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight Moving Ambient Background -->
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+    <div class="glow-orb glow-3"></div>
+</div>
+
+  <main class="app">
+    <div class="top-bar">
+      <div class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>লাইভ: <span id="liveCount">১৬</span> জন পেমেন্ট করছে</span>
+      </div>
+    </div>
+
+    <section class="shell" id="mainShell" aria-live="polite">
+      <div class="shell-beam" aria-hidden="true"></div>
+
+      <!-- Animated Progress Stepper -->
+      <nav class="stepper" aria-label="পেমেন্ট ধাপ">
+        <div class="step-node is-active" id="node1">
+          <span class="step-badge" id="badge1">১</span>
+          <span>প্যাকেজ</span>
+        </div>
+        <div class="step-track" aria-hidden="true">
+          <div class="step-fill"></div>
+        </div>
+        <div class="step-node" id="node2">
+          <span class="step-badge" id="badge2">২</span>
+          <span>পেমেন্ট</span>
+        </div>
+      </nav>
+
+      <div class="stage">
+        <!-- STEP 1: Package Selection -->
+        <div id="step1" class="panel is-active">
+          <div class="hero-emblem" aria-hidden="true">
+            <span class="hero-ring"></span>
+            <span class="hero-ring r2"></span>
+            <span class="spark s1"></span>
+            <span class="spark s2"></span>
+            <span class="spark s3"></span>
+            <span class="hero-core">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 8-6 4 6 4V8Z"/>
+                <rect x="2" y="6" width="14" height="12" rx="3"/>
+              </svg>
+            </span>
+          </div>
+
+          <header class="header">
+            <h1>ভিডিও কল প্যাকেজ বেছে নিন</h1>
+            <p class="subtitle">IMO নাম্বার ছাড়াই সরাসরি ভিডিও কল</p>
+          </header>
+
+          <div class="tap-cue">
+            <span class="bounce-down" aria-hidden="true">👇</span>
+            <span>প্যাকেজ সিলেক্ট করুন</span>
+          </div>
+
+          <div class="pkg-list" role="list">
+            <button type="button" class="pkg-btn featured" data-ripple data-amount="20" data-label="০৩ মিনিট কল">
+              <span class="pkg-main">
+                <span class="pkg-icon i-pink" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>
+                  </svg>
+                </span>
+                <span class="pkg-info">
+                  <span class="pkg-title-row">
+                    <span class="pkg-title">০৩ মিনিট কল</span>
+                    <span class="hot-badge">🔥 জনপ্রিয়</span>
+                  </span>
+                  <span class="pkg-sub">ট্রায়াল প্যাক</span>
+                </span>
+              </span>
+              <span class="pkg-right">
+                <span class="pkg-price">৳২০</span>
+                <span class="arrow-nudge" aria-hidden="true">›</span>
+              </span>
+            </button>
+
+            <button type="button" class="pkg-btn" data-ripple data-amount="110" data-label="০৫ মিনিট কল">
+              <span class="pkg-main">
+                <span class="pkg-icon i-cyan" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 8-6 4 6 4V8Z"/>
+                    <rect x="2" y="6" width="14" height="12" rx="2"/>
+                  </svg>
+                </span>
+                <span class="pkg-info">
+                  <span class="pkg-title">০৫ মিনিট কল</span>
+                  <span class="pkg-sub">HD ভিডিও কল</span>
+                </span>
+              </span>
+              <span class="pkg-right">
+                <span class="pkg-price">৳১১০</span>
+                <span class="arrow-nudge" aria-hidden="true">›</span>
+              </span>
+            </button>
+
+            <button type="button" class="pkg-btn" data-ripple data-amount="250" data-label="১০ মিনিট কল">
+              <span class="pkg-main">
+                <span class="pkg-icon i-violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </span>
+                <span class="pkg-info">
+                  <span class="pkg-title">১০ মিনিট কল</span>
+                  <span class="pkg-sub">বেস্ট ভ্যালু প্যাক</span>
+                </span>
+              </span>
+              <span class="pkg-right">
+                <span class="pkg-price">৳২৫০</span>
+                <span class="arrow-nudge" aria-hidden="true">›</span>
+              </span>
+            </button>
+
+            <button type="button" class="pkg-btn" data-ripple data-amount="350" data-label="২০ মিনিট কল">
+              <span class="pkg-main">
+                <span class="pkg-icon i-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                  </svg>
+                </span>
+                <span class="pkg-info">
+                  <span class="pkg-title">২০ মিনিট কল</span>
+                  <span class="pkg-sub">লং টাইম চ্যাট</span>
+                </span>
+              </span>
+              <span class="pkg-right">
+                <span class="pkg-price">৳৩৫০</span>
+                <span class="arrow-nudge" aria-hidden="true">›</span>
+              </span>
+            </button>
+
+            <button type="button" class="pkg-btn" data-ripple data-amount="510" data-label="৩০ মিনিট কল">
+              <span class="pkg-main">
+                <span class="pkg-icon i-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/>
+                  </svg>
+                </span>
+                <span class="pkg-info">
+                  <span class="pkg-title">৩০ মিনিট কল</span>
+                  <span class="pkg-sub">ফুল প্রিমিয়াম সেশন</span>
+                </span>
+              </span>
+              <span class="pkg-right">
+                <span class="pkg-price">৳৫১০</span>
+                <span class="arrow-nudge" aria-hidden="true">›</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="auto-imo-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <path d="m9 11 3 3L22 4"/>
+            </svg>
+            <span>পেমেন্ট কমপ্লিট হলে অটোমেটিক IMO-তে অ্যাড হবে</span>
+          </div>
+</div>
+
+        <!-- STEP 2: Full-Color Fintech Wallet Cards -->
+        <div id="step2" class="panel">
+          <header class="header">
+            <h1>পেমেন্ট মাধ্যম বেছে নিন</h1>
+            
+          </header>
+
+          <div class="receipt">
+            <div class="receipt-main">
+              <span class="receipt-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 8-6 4 6 4V8Z"/>
+                  <rect x="2" y="6" width="14" height="12" rx="2"/>
+                </svg>
+              </span>
+              <div>
+                <span class="receipt-label">নির্বাচিত প্যাকেজ</span>
+                <div class="receipt-row">
+                  <span class="receipt-title" id="selectedLabel">০৩ মিনিট কল</span>
+                  <span class="receipt-price" id="selectedPrice">৳২০</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="change-btn" data-ripple id="changePkgBtn">পরিবর্তন</button>
+          </div>
+
+          <div class="type-card" aria-live="polite">
+            <span class="type-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4"/>
+                <path d="M12 8h.01"/>
+              </svg>
+            </span>
+            <div class="type-text-wrap"><span id="typewriterText">পরের পেজে যে নাম্বার থেকে টাকা পাঠাবেন সেই নাম্বারটা লিখবেন — আমাদের কোনো নাম্বার প্রয়োজন হবে না।</span><span class="type-cursor" aria-hidden="true"></span></div>
+          </div>
+
+                    <div class="wallet-cue">
+            <span class="bounce-down" aria-hidden="true">👇</span>
+            <span>যেকোনো একটিতে ক্লিক করুন</span>
+          </div>
+
+          <div class="pay-list">
+            <button type="button" class="wallet-card bkash" data-ripple data-theme="bkash" data-route="payment.html" data-name="বিকাশ">
+              <span class="wallet-left">
+                <span class="wallet-logo-box">
+                  <img
+                    class="wallet-logo"
+                    width="54"
+                    height="34"
+                    decoding="async"
+                    src="https://raw.githubusercontent.com/devvilxxx1/Faltux/refs/heads/main/bkash-logo-horizontal-mobile-banking-app-icon-emblem-transparent-background-free-png.png"
+                    alt="bKash"
+                    onerror="this.style.display='none';this.parentNode.textContent='bKash';this.parentNode.style.color='#c80f5b';this.parentNode.style.fontWeight='700';this.parentNode.style.fontSize='0.78rem';"
+                  >
+                </span>
+                <span class="wallet-meta">
+                  <span class="wallet-name">বিকাশ (bKash)</span>
+                  <span class="wallet-sub">অটো ভেরিফাই</span>
+                </span>
+              </span>
+              <span class="wallet-pill">
+                <span>ক্লিক করুন</span>
+                <svg class="wallet-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="wallet-card nagad" data-ripple data-theme="nagad" data-route="payment2.html" data-name="নগদ">
+              <span class="wallet-left">
+                <span class="wallet-logo-box">
+                  <img
+                    class="wallet-logo"
+                    width="54"
+                    height="34"
+                    decoding="async"
+                    src="https://raw.githubusercontent.com/wildcartxzx-beep/Cartimage/refs/heads/main/images%20(1).png"
+                    alt="Nagad"
+                    onerror="this.style.display='none';this.parentNode.textContent='Nagad';this.parentNode.style.color='#d42b1c';this.parentNode.style.fontWeight='700';this.parentNode.style.fontSize='0.78rem';"
+                  >
+                </span>
+                <span class="wallet-meta">
+                  <span class="wallet-name">নগদ (Nagad)</span>
+                  <span class="wallet-sub">অটো ভেরিফাই</span>
+                </span>
+              </span>
+              <span class="wallet-pill">
+                <span>ক্লিক করুন</span>
+                <svg class="wallet-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="wallet-card rocket" data-ripple data-theme="rocket" data-route="payment1.html" data-name="রকেট">
+              <span class="wallet-left">
+                <span class="wallet-logo-box">
+                  <img
+                    class="wallet-logo"
+                    width="54"
+                    height="34"
+                    decoding="async"
+                    src="https://raw.githubusercontent.com/wildcartxzx-beep/Cartimage/refs/heads/main/IMG_20260810_142359_312.jpg"
+                    alt="Rocket"
+                    onerror="this.style.display='none';this.parentNode.textContent='Rocket';this.parentNode.style.color='#6b21a8';this.parentNode.style.fontWeight='700';this.parentNode.style.fontSize='0.78rem';"
+                  >
+                </span>
+                <span class="wallet-meta">
+                  <span class="wallet-name">রকেট (Rocket)</span>
+                  <span class="wallet-sub">অটো ভেরিফাই</span>
+                </span>
+              </span>
+              <span class="wallet-pill">
+                <span>ক্লিক করুন</span>
+                <svg class="wallet-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="step2-trust">✓ পেমেন্ট কমপ্লিট হলে অটোমেটিক IMO-তে অ্যাড হবে</div>
+
+          <button type="button" class="back-link" data-ripple id="backBtn">← অন্য প্যাকেজ বেছে নিন</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">🔒 সুরক্ষিত পেমেন্ট গেটওয়ে • © 2026 palomoir. All Rights Reserved.</footer>
+  </main>
+
+  <!-- Full-Screen Branded Payment Transition Screen -->
+  <div id="txOverlay" class="tx-overlay" aria-hidden="true">
+    <div class="tx-spinner">
+      <div class="tx-ring"></div>
+      <div class="tx-ring inner"></div>
+    </div>
+    <div class="tx-title" id="txTitle">বিকাশ পেমেন্ট চালু হচ্ছে...</div>
+    <div class="tx-sub" id="txSub">৳২০ • অনুগ্রহ করে একটু অপেক্ষা করুন</div>
+    <div class="tx-progress"><div class="tx-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      function toBn(num) {
+        return String(num).replace(/\d/g, function (d) { return bnDigits[d]; });
+      }
+
+      var shell = document.getElementById('mainShell');
+      var step1 = document.getElementById('step1');
+      var step2 = document.getElementById('step2');
+      var node1 = document.getElementById('node1');
+      var node2 = document.getElementById('node2');
+      var badge1 = document.getElementById('badge1');
+      var selectedLabelEl = document.getElementById('selectedLabel');
+      var selectedPriceEl = document.getElementById('selectedPrice');
+      var typewriterEl = document.getElementById('typewriterText');
+      var txOverlay = document.getElementById('txOverlay');
+      var txTitle = document.getElementById('txTitle');
+      var txSub = document.getElementById('txSub');
+      var liveCountEl = document.getElementById('liveCount');
+      var pkgButtons = document.querySelectorAll('.pkg-btn');
+      var walletCards = document.querySelectorAll('.wallet-card');
+
+      var currentStep = 1;
+      var selectedAmount = null;
+      var isNavigating = false;
+      var swapTimer = null;
+
+      /* Real tactile tap ripple on every interactive button */
+      function spawnRipple(btn, e) {
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 0.65;
+        var x = (e && e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2;
+        var y = (e && e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2;
+        var dot = document.createElement('span');
+        dot.className = 'ripple-dot';
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        btn.appendChild(dot);
+        window.setTimeout(function () {
+          if (dot.parentNode) dot.parentNode.removeChild(dot);
+        }, 560);
+      }
+
+      var rippleEls = document.querySelectorAll('[data-ripple]');
+      for (var r = 0; r < rippleEls.length; r++) {
+        rippleEls[r].addEventListener('pointerdown', function (e) {
+          spawnRipple(this, e);
+        });
+      }
+
+      function updateStepper(step) {
+        if (step === 2) {
+          shell.classList.add('on-step-2');
+          node1.classList.remove('is-active');
+          node1.classList.add('is-done');
+          badge1.textContent = '✓';
+          node2.classList.add('is-active');
+        } else {
+          shell.classList.remove('on-step-2');
+          node1.classList.add('is-active');
+          node1.classList.remove('is-done');
+          badge1.textContent = '১';
+          node2.classList.remove('is-active');
+        }
+      }
+
+      function clearAnimClasses(el) {
+        el.classList.remove('enter-forward', 'enter-back', 'leave-forward', 'leave-back');
+      }
+
+      function resetState() {
+        isNavigating = false;
+        txOverlay.classList.remove('is-open', 'theme-bkash', 'theme-nagad', 'theme-rocket');
+        for (var i = 0; i < pkgButtons.length; i++) {
+          pkgButtons[i].classList.remove('is-chosen');
+        }
+      }
+
+      function goToStep(target, pushHistory) {
+        if (target === currentStep) return;
+        if (swapTimer) window.clearTimeout(swapTimer);
+
+        var outEl = currentStep === 1 ? step1 : step2;
+        var inEl = target === 1 ? step1 : step2;
+        var forward = target > currentStep;
+
+        clearAnimClasses(outEl);
+        clearAnimClasses(inEl);
+
+        outEl.classList.add(forward ? 'leave-forward' : 'leave-back');
+        outEl.classList.remove('is-active');
+
+        inEl.classList.add('is-active', forward ? 'enter-forward' : 'enter-back');
+
+        currentStep = target;
+        updateStepper(target);
+        if (target === 2) { startTypewriter(); } else { stopTypewriter(); }
+
+        if (target === 2 && pushHistory && window.history && window.history.pushState) {
+          try { window.history.pushState({ step: 2 }, ''); } catch (e) {}
+        }
+
+        swapTimer = window.setTimeout(function () {
+          clearAnimClasses(outEl);
+          clearAnimClasses(inEl);
+        }, 460);
+      }
+
+      /* Package Selection -> Ripple + Bounce Glow + Smooth Slide to Step 2 */
+      for (var i = 0; i < pkgButtons.length; i++) {
+        pkgButtons[i].addEventListener('click', function () {
+          if (isNavigating) return;
+          var btn = this;
+          for (var k = 0; k < pkgButtons.length; k++) {
+            pkgButtons[k].classList.remove('is-chosen');
+          }
+          btn.classList.add('is-chosen');
+
+          selectedAmount = btn.getAttribute('data-amount');
+          var label = btn.getAttribute('data-label') || '';
+          selectedLabelEl.textContent = label;
+          selectedPriceEl.textContent = '৳' + toBn(selectedAmount);
+
+          window.setTimeout(function () {
+            goToStep(2, true);
+          }, 190);
+        });
+      }
+
+      function goBack() {
+        resetState();
+        if (window.history && window.history.state && window.history.state.step === 2) {
+          window.history.back();
+        } else {
+          goToStep(1, false);
+        }
+      }
+
+      document.getElementById('changePkgBtn').addEventListener('click', goBack);
+      document.getElementById('backBtn').addEventListener('click', goBack);
+
+      window.addEventListener('popstate', function () {
+        if (currentStep === 2) {
+          resetState();
+          goToStep(1, false);
+        }
+      });
+
+      /* Wallet Click -> Full-Screen Branded Transition Overlay + Redirect */
+      for (var j = 0; j < walletCards.length; j++) {
+        walletCards[j].addEventListener('click', function () {
+          if (isNavigating || !selectedAmount) return;
+          isNavigating = true;
+
+          var route = this.getAttribute('data-route');
+          var theme = this.getAttribute('data-theme');
+          var name = this.getAttribute('data-name');
+
+          txTitle.textContent = name + ' পেমেন্ট চালু হচ্ছে...';
+          txSub.textContent = '৳' + toBn(selectedAmount) + ' • অনুগ্রহ করে একটু অপেক্ষা করুন';
+
+          txOverlay.classList.remove('theme-bkash', 'theme-nagad', 'theme-rocket');
+          txOverlay.classList.add('theme-' + theme);
+          void txOverlay.offsetWidth;
+          txOverlay.classList.add('is-open');
+
+          var targetUrl = route + '?amount=' + encodeURIComponent(selectedAmount);
+          window.setTimeout(function () {
+            window.location.href = targetUrl;
+          }, 420);
+        });
+      }
+
+      /* Reset cleanly on Messenger back navigation (bfcache) */
+      window.addEventListener('pageshow', function () {
+        resetState();
+      });
+
+
+      /* Looping Typewriter Effect for Step 2 instruction card */
+      var twPhrase = 'পরের পেজে যে নাম্বার থেকে টাকা পাঠাবেন সেই নাম্বারটা লিখবেন — আমাদের কোনো নাম্বার প্রয়োজন হবে না।';
+      var twTimer = null;
+      var twIndex = 0;
+      var twDeleting = false;
+
+      function stopTypewriter() {
+        if (twTimer) {
+          window.clearTimeout(twTimer);
+          twTimer = null;
+        }
+      }
+
+      function tickTypewriter() {
+        if (currentStep !== 2 || !typewriterEl) return;
+        if (!twDeleting) {
+          twIndex++;
+          typewriterEl.textContent = twPhrase.slice(0, twIndex);
+          if (twIndex >= twPhrase.length) {
+            twDeleting = true;
+            twTimer = window.setTimeout(tickTypewriter, 1900);
+            return;
+          }
+          twTimer = window.setTimeout(tickTypewriter, 36);
+        } else {
+          twIndex--;
+          typewriterEl.textContent = twPhrase.slice(0, twIndex);
+          if (twIndex <= 0) {
+            twDeleting = false;
+            twTimer = window.setTimeout(tickTypewriter, 450);
+            return;
+          }
+          twTimer = window.setTimeout(tickTypewriter, 20);
+        }
+      }
+
+      function startTypewriter() {
+        stopTypewriter();
+        twIndex = 0;
+        twDeleting = false;
+        if (typewriterEl) typewriterEl.textContent = '';
+        twTimer = window.setTimeout(tickTypewriter, 260);
+      }
+
+      /* Live online counter */
+      var liveCount = 16;
+      window.setInterval(function () {
+        var delta = Math.random() > 0.5 ? 1 : -1;
+        liveCount = Math.max(11, Math.min(24, liveCount + delta));
+        if (liveCountEl) liveCountEl.textContent = toBn(liveCount);
+      }, 5500);
+    })();
+  </script>
+</body>
+</html>
